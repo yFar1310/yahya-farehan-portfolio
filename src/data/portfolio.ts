@@ -20,7 +20,7 @@ export const portfolioData: PortfolioData = {
   ],
   hero: {
     title: {
-      fr: "Apprenti Project Manager | Pilotage de projets digitaux",
+      fr: "Apprenti chef de projet | Pilotage de projets digitaux",
       en: "Project Manager Apprentice | Digital Project Delivery",
     },
     intro: {
@@ -52,14 +52,14 @@ export const portfolioData: PortfolioData = {
       en: "Delivery Focus",
     },
     visualSubtitle: {
-      fr: "Coordination multi-projets, relation client et delivery fiable.",
+      fr: "Coordination multi-projets, relation client et livraison fiable.",
       en: "Multi-project coordination, client relationship, and reliable delivery.",
     },
     visualBullets: {
       fr: [
         "Pilotage multi-projets",
         "Coordination clients & équipes techniques",
-        "Delivery & gestion des risques",
+        "Livraison & gestion des risques",
       ],
       en: [
         "Multi-project delivery",
@@ -74,7 +74,7 @@ export const portfolioData: PortfolioData = {
       en: "Profile",
     },
     lead: {
-      fr: "Étudiant ingénieur à l'ENSIIE et apprenti Project Manager chez WebTales, je pilote plusieurs projets digitaux pour le compte du client UCPA, en assurant la coordination entre les équipes techniques et les parties prenantes métier.",
+      fr: "Étudiant ingénieur à l'ENSIIE et apprenti chef de projet chez WebTales, je pilote plusieurs projets digitaux pour le compte du client UCPA, en assurant la coordination entre les équipes techniques et les parties prenantes métier.",
       en: "As an ENSIIE engineering student and apprentice Project Manager at WebTales, I lead multiple digital projects for client UCPA, coordinating technical teams and business stakeholders.",
     },
     paragraphOne: {
@@ -82,7 +82,7 @@ export const portfolioData: PortfolioData = {
       en: "My role covers project management, coordination across technical and product teams, delivery tracking, and stakeholder relationships. My engineering background lets me communicate effectively with development teams and understand the technical stakes of the projects I lead.",
     },
     paragraphTwo: {
-      fr: "J'ai également effectué une mobilité internationale de deux mois chez WebTales Portugal, à Leiria, en tant que Technical Project Manager (TPM). Cette expérience m'a permis de collaborer et de manager des développeurs en présentiel, ce qui a renforcé mes soft skills : communication interculturelle, leadership de proximité et adaptabilité.",
+      fr: "J'ai également effectué une mobilité internationale de deux mois chez WebTales Portugal, à Leiria, en tant que chef de projet technique. Cette expérience m'a permis de collaborer et de manager des développeurs en présentiel, ce qui a renforcé mes compétences humaines : communication interculturelle, leadership de proximité et adaptabilité.",
       en: "I also completed a two-month international mobility at WebTales Portugal, in Leiria, as a Technical Project Manager (TPM). This experience let me collaborate with and manage developers in person, strengthening soft skills such as cross-cultural communication, hands-on leadership, and adaptability.",
     },
     humanLanguages: {
@@ -109,7 +109,7 @@ export const portfolioData: PortfolioData = {
       {
         company: "WebTales",
         role: {
-          fr: "Apprenti Project Manager",
+          fr: "Apprenti chef de projet",
           en: "Project Manager Apprentice",
         },
         period: {
@@ -147,7 +147,7 @@ export const portfolioData: PortfolioData = {
       {
         company: "WebTales Portugal",
         role: {
-          fr: "Technical Project Manager (TPM) - Mobilité internationale",
+          fr: "Chef de projet technique - Mobilité internationale",
           en: "Technical Project Manager (TPM) - International Mobility",
         },
         period: {
@@ -163,13 +163,13 @@ export const portfolioData: PortfolioData = {
           en: "International Mobility",
         },
         summary: {
-          fr: "Mission de 2 mois à Leiria en tant que Technical Project Manager, avec management d'équipe de développeurs en présentiel dans un contexte international.",
+          fr: "Mission de 2 mois à Leiria en tant que chef de projet technique, avec management d'équipe de développeurs en présentiel dans un contexte international.",
           en: "2-month assignment in Leiria as Technical Project Manager, managing a team of developers in person in an international context.",
         },
         bullets: {
           fr: [
             "Collaboration et management d'une équipe de développeurs en présentiel, avec suivi quotidien de l'avancement.",
-            "Renforcement des soft skills : communication interculturelle, leadership de proximité et adaptabilité.",
+            "Renforcement des compétences humaines : communication interculturelle, leadership de proximité et adaptabilité.",
             "Coordination technique et fonctionnelle entre les équipes locales et les parties prenantes à distance.",
           ],
           en: [
@@ -273,13 +273,13 @@ export const portfolioData: PortfolioData = {
           en: "Automation Project",
         },
         summary: {
-          fr: "Suite de régression web avec Playwright pour automatiser des contrôles end-to-end récurrents et fiabiliser les livraisons.",
+          fr: "Suite de régression web avec Playwright pour automatiser des contrôles de bout en bout récurrents et fiabiliser les livraisons.",
           en: "Website regression testing suite with Playwright to automate recurring end-to-end checks and improve release confidence.",
         },
         bullets: {
           fr: [
             "Automatisation de scénarios critiques pour détecter les régressions front-end dès les premières itérations.",
-            "Approche orientée fiabilité de delivery avec exécutions récurrentes et logique de planification.",
+            "Approche orientée fiabilité de livraison avec exécutions récurrentes et logique de planification.",
             "Base solide pour étendre la couverture QA sur différents environnements.",
           ],
           en: [
@@ -297,7 +297,7 @@ export const portfolioData: PortfolioData = {
             fr: [
               "Définition d'un socle de scénarios E2E couvrant les parcours les plus sensibles côté utilisateur.",
               "Structuration des tests pour faciliter la maintenance et l'extension à de nouveaux modules.",
-              "Préparation d'une exécution récurrente pour intégrer les contrôles à la routine de delivery.",
+              "Préparation d'une exécution récurrente pour intégrer les contrôles à la routine de livraison.",
             ],
             en: [
               "Defined an E2E baseline covering the most critical user-facing flows.",
@@ -339,7 +339,7 @@ export const portfolioData: PortfolioData = {
           en: "Professional Product Project",
         },
         summary: {
-          fr: "Plateforme de Digital Asset Management orientée micro-frontend et microservices pour la gestion sécurisée d'actifs.",
+          fr: "Plateforme de gestion d'actifs numériques orientée micro-frontend et microservices pour la gestion sécurisée d'actifs.",
           en: "Digital Asset Management platform designed with a micro-frontend and microservice-oriented architecture for secure asset workflows.",
         },
         bullets: {
@@ -374,7 +374,7 @@ export const portfolioData: PortfolioData = {
           architecture: {
             fr: [
               "Architecture micro-frontend et microservices pour séparer clairement les responsabilités.",
-              "Workflows cloud autour de Cloudflare Workers et R2 pour la gestion des fichiers.",
+              "Flux cloud autour de Cloudflare Workers et R2 pour la gestion des fichiers.",
               "Gestion des identités et sessions avec Clerk pour sécuriser les interactions utilisateur.",
             ],
             en: [
@@ -387,7 +387,7 @@ export const portfolioData: PortfolioData = {
             fr: [
               "Sécurisation des flux d'actifs.",
               "Modularité des services.",
-              "Lisibilité opérationnelle des workflows médias.",
+              "Lisibilité opérationnelle des flux médias.",
             ],
             en: [
               "Asset-flow security.",
@@ -412,7 +412,7 @@ export const portfolioData: PortfolioData = {
           en: "School / Personal Project",
         },
         summary: {
-          fr: "Plateforme full-stack de planification et de suivi de tâches avec visualisation de dépendances et architecture monorepo.",
+          fr: "Plateforme complète de planification et de suivi de tâches avec visualisation de dépendances et architecture monorepo.",
           en: "Full-stack planning and task tracking platform with dependency visualization and a monorepo architecture.",
         },
         bullets: {
@@ -429,7 +429,7 @@ export const portfolioData: PortfolioData = {
         },
         details: {
           context: {
-            fr: "Projet full-stack de planification pour structurer la coordination des tâches, le suivi des dépendances et la visibilité d'exécution.",
+            fr: "Projet de plateforme complète de planification pour structurer la coordination des tâches, le suivi des dépendances et la visibilité d'exécution.",
             en: "Full-stack planning platform project focused on task coordination, dependency tracking, and execution visibility.",
           },
           contributions: {
@@ -487,7 +487,7 @@ export const portfolioData: PortfolioData = {
           en: "School Project",
         },
         summary: {
-          fr: "Workflow end-to-end de gestion de sinistres avec orchestration BPMN et intégration multi-protocoles.",
+          fr: "Flux de bout en bout de gestion de sinistres avec orchestration BPMN et intégration multi-protocoles.",
           en: "End-to-end insurance claim workflow with BPMN orchestration and multi-protocol integration.",
         },
         bullets: {
@@ -504,7 +504,7 @@ export const portfolioData: PortfolioData = {
         },
         details: {
           context: {
-            fr: "Projet d'orchestration de workflow de sinistres visant à démontrer une chaîne complète, de la soumission à l'autorisation de paiement.",
+            fr: "Projet d'orchestration de flux de sinistres visant à démontrer une chaîne complète, de la soumission à l'autorisation de paiement.",
             en: "Insurance workflow orchestration project demonstrating an end-to-end chain from claim submission to payment authorization.",
           },
           contributions: {
@@ -534,7 +534,7 @@ export const portfolioData: PortfolioData = {
           engineeringFocus: {
             fr: [
               "Interopérabilité entre protocoles API.",
-              "Fiabilité d'un workflow de bout en bout.",
+              "Fiabilité d'un flux de bout en bout.",
               "Capacité de démonstration technique reproductible.",
             ],
             en: [
@@ -558,7 +558,7 @@ export const portfolioData: PortfolioData = {
   },
   skills: {
     heading: {
-      fr: "Stack technique",
+      fr: "Compétences techniques",
       en: "Technical Skills",
     },
     groups: [
@@ -574,7 +574,7 @@ export const portfolioData: PortfolioData = {
         ],
       },
       {
-        category: { fr: "Soft Skills", en: "Soft Skills" },
+        category: { fr: "Compétences humaines", en: "Soft Skills" },
         items: [
           "Cross-Cultural Communication",
           "Hands-On Leadership",
@@ -611,7 +611,7 @@ export const portfolioData: PortfolioData = {
         ],
       },
       {
-        category: { fr: "Cloud / Infra / Data", en: "Cloud / Infra / Data" },
+        category: { fr: "Cloud / Infra / Données", en: "Cloud / Infra / Data" },
         items: [
           "Cloudflare Workers",
           "Cloudflare Pages",
@@ -624,7 +624,7 @@ export const portfolioData: PortfolioData = {
         ],
       },
       {
-        category: { fr: "Testing / QA", en: "Testing / QA" },
+        category: { fr: "Tests / QA", en: "Testing / QA" },
         items: ["Playwright", "QA Automation", "Insurance Workflow Testing"],
       },
       {
@@ -640,7 +640,7 @@ export const portfolioData: PortfolioData = {
         ],
       },
       {
-        category: { fr: "Tools", en: "Tools" },
+        category: { fr: "Outils", en: "Tools" },
         items: ["Git", "GitHub", "Monorepo", "Product Delivery"],
       },
     ],
@@ -656,41 +656,41 @@ export const portfolioData: PortfolioData = {
     },
     items: [
       {
-        institution: "Universite Paris-Saclay",
+        institution: { fr: "Université Paris-Saclay", en: "University of Paris-Saclay" },
         degree: {
-          fr: "Double diplôme attendu : Diplôme d'ingénieur ENSIIE + Master IMSD (Data / IA)",
-          en: "Expected Double Degree: ENSIIE Engineering Degree + IMSD Master's (Data / AI)",
+          fr: "Double diplôme attendu : diplôme d'ingénieur ENSIIE + Master IMSD (Data / IA)",
+          en: "Expected double degree: ENSIIE engineering degree + IMSD Master's degree (Data / AI)",
         },
-        period: { fr: "Sep 2024 - Expected 2027", en: "Sep 2024 - Expected 2027" },
+        period: { fr: "Sep 2024 - 2027 (prévu)", en: "Sep 2024 - Expected 2027" },
       },
       {
-        institution: "ENSIIE",
+        institution: { fr: "ENSIIE", en: "ENSIIE" },
         degree: {
           fr: "Diplôme d'ingénieur en informatique (parcours apprentissage)",
-          en: "Engineering Degree in Computer Science (Apprenticeship Track)",
+          en: "Engineering degree in computer science (apprenticeship track)",
         },
-        period: { fr: "Sep 2024 - Expected 2027", en: "Sep 2024 - Expected 2027" },
+        period: { fr: "Sep 2024 - 2027 (prévu)", en: "Sep 2024 - Expected 2027" },
       },
       {
-        institution: "University of Burgundy",
+        institution: { fr: "Université de Bourgogne", en: "University of Burgundy" },
         degree: {
-          fr: "Licence 3 in Computer Science",
-          en: "Licence 3 in Computer Science",
+          fr: "Licence 3 en informatique",
+          en: "Bachelor's degree (Licence 3) in Computer Science",
         },
-        period: { fr: "Sep 2023 - Jun 2024", en: "Sep 2023 - Jun 2024" },
+        period: { fr: "Sep 2023 - Juin 2024", en: "Sep 2023 - Jun 2024" },
       },
       {
-        institution: "University of Burgundy",
+        institution: { fr: "Université de Bourgogne", en: "University of Burgundy" },
         degree: {
-          fr: "Licence 1-2 in Mathematics and Computer Science",
-          en: "Licence 1-2 in Mathematics and Computer Science",
+          fr: "Licence 1-2 en mathématiques et informatique",
+          en: "Bachelor's degree (Licence 1-2) in Mathematics and Computer Science",
         },
-        period: { fr: "Sep 2021 - Jun 2023", en: "Sep 2021 - Jun 2023" },
+        period: { fr: "Sep 2021 - Juin 2023", en: "Sep 2021 - Jun 2023" },
       },
       {
-        institution: "Moroccan Baccalaureate",
+        institution: { fr: "Baccalauréat marocain", en: "Moroccan Baccalaureate" },
         degree: {
-          fr: "Science Math A",
+          fr: "Sciences mathématiques A",
           en: "Science Math A",
         },
         period: { fr: "2021", en: "2021" },
@@ -707,7 +707,7 @@ export const portfolioData: PortfolioData = {
       en: "If you'd like to discuss digital project leadership, team coordination, or a client collaboration, let me know and let's build something solid together.",
     },
     availability: {
-      fr: "Ouvert aux collaborations avec des équipes produit, des engineering leads, des founders et des partenaires techniques.",
+      fr: "Ouvert aux collaborations avec des équipes produit, des responsables techniques, des fondateurs et des partenaires techniques.",
       en: "Open to collaborations with product teams, engineering leads, founders, and technical partners.",
     },
     githubCta: {
@@ -764,8 +764,8 @@ export const portfolioData: PortfolioData = {
     projectsContextLabel: { fr: "Contexte", en: "Context" },
     projectsContributionsLabel: { fr: "Contributions", en: "Contributions" },
     projectsArchitectureLabel: { fr: "Architecture", en: "Architecture" },
-    projectsEngineeringLabel: { fr: "Focus engineering", en: "Engineering Focus" },
-    projectsStackLabel: { fr: "Stack technique", en: "Tech Stack" },
+    projectsEngineeringLabel: { fr: "Focus technique", en: "Engineering Focus" },
+    projectsStackLabel: { fr: "Technologies utilisées", en: "Tech Stack" },
     projectsAvailableLabel: { fr: "Lien disponible", en: "Link available" },
     projectsPrivateLabel: { fr: "Code privé / non public", en: "Private / non-public code" },
     skillsCoreLabel: { fr: "Technologies", en: "Technologies" },

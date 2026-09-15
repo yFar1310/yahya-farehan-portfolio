@@ -45,13 +45,13 @@ export function EducationSection({ locale, data }: EducationSectionProps) {
                     const isFinishLine = index === 0;
                     return (
                       <div
-                        key={`${item.institution}-${index}`}
+                        key={`${item.institution.en}-${index}`}
                         className="group relative flex items-start gap-3 rounded-xl border border-border/60 bg-background/45 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/35 hover:bg-background/60"
                       >
                         <span className="absolute -left-[1.2rem] top-5 h-2.5 w-2.5 rounded-full bg-primary shadow-[0_0_0_4px_rgba(100,181,246,0.2)]" aria-hidden />
                         <div className="min-w-0 flex-1">
                           <p className="text-base font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary">
-                            {item.institution}
+                            {t(locale, item.institution)}
                           </p>
                           <p className="mt-1 text-sm leading-relaxed text-foreground/90">{t(locale, item.degree)}</p>
                           <p className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.12em] text-muted-foreground">
@@ -60,7 +60,7 @@ export function EducationSection({ locale, data }: EducationSectionProps) {
                           </p>
                         </div>
                         {isFinishLine ? (
-                          <HeroMascot className="hidden h-20 w-16 shrink-0 sm:block" />
+                          <HeroMascot locale={locale} className="hidden h-20 w-16 shrink-0 sm:block" />
                         ) : null}
                       </div>
                     );

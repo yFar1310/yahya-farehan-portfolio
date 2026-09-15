@@ -68,7 +68,7 @@ export interface SkillGroup {
 }
 
 export interface EducationItem {
-  institution: string;
+  institution: LocalizedString;
   degree: LocalizedString;
   period: LocalizedString;
 }

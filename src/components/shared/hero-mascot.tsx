@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 
 interface HeroMascotProps {
   className?: string;
+  /** Defaults to "fr" so existing call sites keep working unchanged. */
+  locale?: "fr" | "en";
 }
 
 /**
@@ -14,9 +16,11 @@ interface HeroMascotProps {
  * Built as inline SVG (no external assets, no extra JS bundle) with a
  * couple of subtle looping animations (breathing glow, muscle flex).
  */
-export function HeroMascot({ className }: HeroMascotProps) {
+export function HeroMascot({ className, locale = "fr" }: HeroMascotProps) {
+  const label =
+    locale === "fr" ? "Illustration d'un aventurier victorieux" : "Illustration of a victorious adventurer";
   return (
-    <div className={className} role="img" aria-label="Illustration d'un aventurier victorieux">
+    <div className={className} role="img" aria-label={label}>
       <svg
         viewBox="0 0 120 140"
         fill="none"

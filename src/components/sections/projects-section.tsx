@@ -101,15 +101,15 @@ const projectVisualSignals: Record<string, { fr: string[]; en: string[] }> = {
     en: ["CMS migration", "Multilingual navigation", "SSG/SSR delivery"],
   },
   TestPilot: {
-    fr: ["Playwright E2E", "Suites de régression", "Fiabilité release"],
+    fr: ["Playwright E2E", "Suites de régression", "Fiabilité des livraisons"],
     en: ["Playwright E2E", "Regression suites", "Release reliability"],
   },
   "DAM Platform": {
-    fr: ["Flux d'assets sécurisés", "Cloud workflows", "Microservices"],
+    fr: ["Flux d'actifs sécurisés", "Flux cloud", "Microservices"],
     en: ["Secure asset flows", "Cloud workflows", "Microservices"],
   },
   PlanWatch: {
-    fr: ["Produit full-stack", "Visualisation PERT", "Architecture monorepo"],
+    fr: ["Produit complet", "Visualisation PERT", "Architecture monorepo"],
     en: ["Full-stack product", "PERT visualization", "Monorepo architecture"],
   },
   "Insurance Claims E2E": {

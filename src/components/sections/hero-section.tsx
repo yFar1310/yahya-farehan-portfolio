@@ -44,6 +44,30 @@ export function HeroSection({ locale, data }: HeroSectionProps) {
       link: "https://www.ensiie.fr/",
     },
     {
+      name: "Université Paris-Saclay",
+      logoSrc: "/logos/paris-saclay.svg",
+      logoAlt: "Université Paris-Saclay logo",
+      logoWidth: 148,
+      logoHeight: 50,
+      summary: {
+        fr: "Université partenaire de l'ENSIIE pour le double diplôme, à travers le Master IMSD (Data / IA).",
+        en: "Partner university of ENSIIE for the double degree, through the IMSD Master's (Data / AI).",
+      },
+      bullets: {
+        fr: [
+          "Master IMSD (Innovation, Marchés et Sciences des Données) en double diplôme avec l'ENSIIE.",
+          "Formation avancée en data et intelligence artificielle, en complément du cursus d'ingénieur.",
+          "Diplôme attendu en 2027, en parallèle du diplôme d'ingénieur ENSIIE.",
+        ],
+        en: [
+          "IMSD Master's degree (Data / AI) as a double degree with ENSIIE.",
+          "Advanced training in data and artificial intelligence, alongside the engineering curriculum.",
+          "Degree expected in 2027, alongside the ENSIIE engineering degree.",
+        ],
+      },
+      link: "https://www.universite-paris-saclay.fr/",
+    },
+    {
       name: "WebTales",
       logoSrc: "/logos/webtales.png",
       logoAlt: "WebTales logo",
@@ -55,9 +79,9 @@ export function HeroSection({ locale, data }: HeroSectionProps) {
       },
       bullets: {
         fr: [
-          "Apprentissage en Project Management depuis septembre 2024.",
+          "Apprentissage en gestion de projet depuis septembre 2024.",
           "Pilotage des projets SpeedBoat, Alpha, Pégase et Talent pour UCPA.",
-          "Mobilité internationale de 2 mois réalisée à Leiria (Portugal) en tant que Technical Project Manager.",
+          "Mobilité internationale de 2 mois réalisée à Leiria (Portugal) en tant que chef de projet technique.",
         ],
         en: [
           "Project Management apprenticeship since September 2024.",
@@ -73,7 +97,7 @@ export function HeroSection({ locale, data }: HeroSectionProps) {
       ? [
           "Pilotage multi-projets pour le client UCPA",
           "Coordination des équipes techniques et métier",
-          "Fiabilité de delivery et gestion des risques",
+          "Fiabilité de livraison et gestion des risques",
           "Expérience terrain acquise à Leiria, Portugal",
         ]
       : [

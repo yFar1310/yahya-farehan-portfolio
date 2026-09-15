@@ -43,10 +43,11 @@ export function ProfileModal({
       ? {
           title: "Profil personnel",
           subtitle:
-            "Project Manager orienté delivery, j'aime coordonner des équipes et des parties prenantes pour livrer des projets digitaux fiables.",
+            "Chef de projet orienté livraison, j'aime coordonner des équipes et des parties prenantes pour livrer des projets digitaux fiables.",
           openLabel: "Ouvrir le profil",
           quickLinks: "Liens rapides",
-          funFacts: "Fun Facts",
+          funFacts: "Anecdotes",
+          traits: ["Esprit d'équipe", "Créativité", "Constance"],
           facts: [
             {
               icon: Volleyball,
@@ -78,6 +79,7 @@ export function ProfileModal({
           openLabel: "Open Profile",
           quickLinks: "Quick Links",
           funFacts: "Fun Facts",
+          traits: ["Teamwork", "Creativity", "Consistency"],
           facts: [
             {
               icon: Volleyball,
@@ -224,15 +226,18 @@ export function ProfileModal({
               ))}
             </div>
             <div className="flex flex-wrap gap-2">
-              <Badge variant="secondary" className="border border-orange-400/25 bg-orange-500/15 text-orange-200">
-                Teamwork
-              </Badge>
-              <Badge variant="secondary" className="border border-emerald-400/25 bg-emerald-500/15 text-emerald-200">
-                Creativity
-              </Badge>
-              <Badge variant="secondary" className="border border-violet-400/25 bg-violet-500/15 text-violet-200">
-                Consistency
-              </Badge>
+              {content.traits.map((trait, index) => {
+                const badgeTones = [
+                  "border border-orange-400/25 bg-orange-500/15 text-orange-200",
+                  "border border-emerald-400/25 bg-emerald-500/15 text-emerald-200",
+                  "border border-violet-400/25 bg-violet-500/15 text-violet-200",
+                ];
+                return (
+                  <Badge key={trait} variant="secondary" className={badgeTones[index % badgeTones.length]}>
+                    {trait}
+                  </Badge>
+                );
+              })}
             </div>
           </section>
         </div>
