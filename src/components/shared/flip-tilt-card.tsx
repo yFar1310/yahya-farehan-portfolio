@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useCoarsePointer } from "@/hooks/use-coarse-pointer";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { UnlockGlow } from "@/components/shared/unlock-glow";
 
@@ -10,6 +11,8 @@ import { UnlockGlow } from "@/components/shared/unlock-glow";
 const UNLOCK_SPIN_LAPS = 1;
 /** Duration of a single lap (ms), scaled up per lap for a natural spin-down feel. */
 const UNLOCK_LAP_MS = 420;
+/** Crossfade duration (ms) used for the simplified mobile flip. */
+const SIMPLE_FLIP_MS = 220;
 
 export interface FlipCardHelpers {
   /** Silently flips the card by half a turn to reveal the other face (no light show). */
@@ -21,6 +24,9 @@ export interface FlipCardHelpers {
    * on top, then settles on the back face and calls `onDone`. Used for
    * the primary "open this project" interaction so it feels like
    * revealing a rare pack-opening card rather than a plain click.
+   *
+   * On touch devices this degrades to a quick flash + instant reveal
+   * (no spin) - see the component doc comment for why.
    */
   playUnlock: (onDone: () => void) => void;
 }
@@ -38,28 +44,22 @@ interface FlipTiltCardProps {
 /**
  * A collector-card style component: tilts in 3D toward the cursor
  * (desktop / fine pointers only) and flips to reveal a back face,
- * similar to a physical trading/sports card. On touch devices the
- * tilt is disabled (no hover signal exists) but the flip still works
- * through whatever trigger the caller renders via the `front`/`back`
- * render props.
+ * similar to a physical trading/sports card.
  *
- * The rotation is tracked as an ever-increasing degree count (not just
- * a 0/180 boolean) so `playUnlock` can spin the card through several
- * full laps before settling — like a pack-opening reveal — while a
- * plain `flip()` just advances by half a turn. Which face is showing
- * is derived from the rotation's parity.
- *
- * The face that isn't currently visible has `pointer-events: none` so
- * clicks never land on the wrong (invisible, backface-hidden) side.
- * Every layer of the 3D chain (perspective root, tilt layer, flip
- * scene, both faces) uses the global CSS classes in globals.css
- * (`.card-perspective`, `.card-tilt-layer`, `.card-3d-scene`,
- * `.card-face`) instead of Tailwind's arbitrary values or inline
- * styles for `perspective` / `transform-style` / `backface-visibility`.
- * Tailwind and plain inline styles only emit the unprefixed CSS
- * property, and iOS Safari needs the `-webkit-` prefix on *every*
- * layer in the chain — missing it on even one layer can make the
- * front face show through mirrored on top of the back face mid-flip.
+ * MOBILE BEHAVIOR IS INTENTIONALLY DIFFERENT, NOT JUST DEGRADED: on
+ * coarse pointers (touch) and for `prefers-reduced-motion`, this renders
+ * a plain crossfade between the two faces instead of an actual 3D
+ * `rotateY` flip. The 3D flip relies on `backface-visibility: hidden`
+ * across the entire transform chain (see `.card-face` etc. in
+ * globals.css) to hide the face that's briefly turned toward the viewer
+ * mid-flip. That trick is fragile on real mobile browsers/webviews: it
+ * can render the OTHER face's (mirrored) text bleeding through during
+ * the animation - exactly the "words from the other side, reversed"
+ * bug this fixes. Rather than chasing more vendor-prefix edge cases,
+ * touch devices skip 3D flipping entirely: there is no in-between frame
+ * where the wrong face can show through, because there's no 3D rotation
+ * at all. The 3D pointer-tilt (which has no meaning without a hover
+ * signal anyway) is skipped for the same audiences.
  */
 export function FlipTiltCard({ front, back, className, accentRgb = "56,189,248" }: FlipTiltCardProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -67,6 +67,8 @@ export function FlipTiltCard({ front, back, className, accentRgb = "56,189,248" 
   const [showUnlock, setShowUnlock] = useState(false);
   const [spinLaps, setSpinLaps] = useState(0);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const isCoarsePointer = useCoarsePointer();
+  const useSimpleFlip = isCoarsePointer || prefersReducedMotion;
 
   const isFlipped = Math.round(rotation / 180) % 2 !== 0;
 
@@ -76,7 +78,9 @@ export function FlipTiltCard({ front, back, className, accentRgb = "56,189,248" 
 
   const playUnlock = useCallback(
     (onDone: () => void) => {
-      const laps = prefersReducedMotion ? 0 : UNLOCK_SPIN_LAPS;
+      // No spin laps on touch/reduced-motion: just a brief flash, then an
+      // instant, glitch-free reveal of the back face.
+      const laps = useSimpleFlip ? 0 : UNLOCK_SPIN_LAPS;
       setSpinLaps(laps);
       setShowUnlock(true);
       setRotation((value) => value + laps * 360 + 180);
@@ -87,7 +91,7 @@ export function FlipTiltCard({ front, back, className, accentRgb = "56,189,248" 
         setRotation((value) => value - laps * 360);
       }, totalMs);
     },
-    [prefersReducedMotion]
+    [prefersReducedMotion, useSimpleFlip]
   );
 
   const helpers: FlipCardHelpers = { flip, isFlipped, playUnlock };
@@ -107,7 +111,11 @@ export function FlipTiltCard({ front, back, className, accentRgb = "56,189,248" 
   );
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion || event.pointerType === "touch") return;
+    // Only fine pointers (mouse) get the tilt: it's a hover-driven effect
+    // with no meaning on touch, and this 3D branch is unreachable on
+    // coarse pointers anyway (see the early return above), but pen input
+    // is excluded here too since it has no natural hover states either.
+    if (useSimpleFlip || event.pointerType !== "mouse") return;
     const bounds = ref.current?.getBoundingClientRect();
     if (!bounds) return;
     pointerX.set((event.clientX - bounds.left) / bounds.width);
@@ -125,6 +133,29 @@ export function FlipTiltCard({ front, back, className, accentRgb = "56,189,248" 
       ? 0
       : 0.6;
 
+  if (useSimpleFlip) {
+    return (
+      <div ref={ref} className={cn("relative", className)}>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={isFlipped ? "back" : "front"}
+            initial={prefersReducedMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0 : SIMPLE_FLIP_MS / 1000, ease: "easeOut" }}
+            className="h-full w-full"
+          >
+            {isFlipped ? back(helpers) : front(helpers)}
+          </motion.div>
+        </AnimatePresence>
+
+        <AnimatePresence>
+          {showUnlock ? <UnlockGlow accentRgb={accentRgb} laps={spinLaps} lapDurationMs={UNLOCK_LAP_MS} /> : null}
+        </AnimatePresence>
+      </div>
+    );
+  }
+
   return (
     <div
       ref={ref}
@@ -134,10 +165,7 @@ export function FlipTiltCard({ front, back, className, accentRgb = "56,189,248" 
     >
       <motion.div
         className="card-tilt-layer relative h-full w-full"
-        style={{
-          rotateX: prefersReducedMotion ? 0 : rotateX,
-          rotateY: prefersReducedMotion ? 0 : rotateY,
-        }}
+        style={{ rotateX, rotateY }}
       >
         <motion.div
           className="card-3d-scene relative h-full w-full"

@@ -64,8 +64,8 @@ function SheetContent({
             data-slot="sheet-close"
             render={
               <Button
-                variant="ghost"
-                className="absolute top-3 right-3"
+                variant="outline"
+                className="absolute top-3 right-3 z-20 border-border/70 bg-background/90 shadow-sm backdrop-blur-sm hover:border-primary/40 hover:bg-background"
                 size="icon-sm"
               />
             }

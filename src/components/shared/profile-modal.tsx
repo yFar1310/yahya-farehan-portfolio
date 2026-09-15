@@ -132,7 +132,7 @@ export function ProfileModal({
             <Button
               variant="outline"
               className={cn(
-                "h-auto w-full justify-start gap-3 border-border/60 bg-card/75 p-3 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/35 hover:bg-card",
+                "cursor-card h-auto w-full justify-start gap-3 border-border/60 bg-card/75 p-3 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/35 hover:bg-card",
                 triggerClassName
               )}
             />

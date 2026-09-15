@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Space_Grotesk } from "next/font/google";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -16,7 +17,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfolio-placeholder.dev"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Yahya Farehan | Project Manager Apprentice",
     template: "%s | Yahya Farehan",
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     title: "Yahya Farehan | Project Manager Apprentice",
     description:
       "Portfolio showcasing digital project leadership, multi-project delivery for UCPA, and international team management experience.",
-    url: "https://portfolio-placeholder.dev",
+    url: SITE_URL,
     siteName: "Yahya Farehan Portfolio",
     locale: "fr_FR",
   },
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   alternates: {
-    canonical: "https://portfolio-placeholder.dev",
+    canonical: SITE_URL,
   },
 };
 

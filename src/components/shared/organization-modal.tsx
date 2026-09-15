@@ -53,7 +53,7 @@ export function OrganizationModal({
         render={
           <button
             type="button"
-            className="inline-flex min-h-12 items-center rounded-xl border border-border/60 bg-white/95 px-2 py-1.5 shadow-sm shadow-black/20 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-[0_10px_24px_-16px_rgba(58,119,214,0.65)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/45"
+            className="cursor-card inline-flex min-h-12 items-center rounded-xl border border-border/60 bg-white/95 px-2 py-1.5 shadow-sm shadow-black/20 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-[0_10px_24px_-16px_rgba(58,119,214,0.65)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/45"
           />
         }
       >

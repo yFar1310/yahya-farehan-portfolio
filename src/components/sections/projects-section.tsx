@@ -172,7 +172,7 @@ export function ProjectsSection({ locale, data }: ProjectsSectionProps) {
                       <button
                         type="button"
                         onClick={() => playUnlock(() => setActiveIndex(index))}
-                        className="group block h-full w-full cursor-pointer text-left outline-none"
+                        className="cursor-card group block h-full w-full text-left outline-none"
                         aria-label={`${project.title} - ${t(locale, data.labels.projectsOpenDetailsLabel)}`}
                       >
                         <Card
@@ -242,7 +242,20 @@ export function ProjectsSection({ locale, data }: ProjectsSectionProps) {
                             </div>
                           </CardHeader>
 
-                          <CardContent className="space-y-6 px-6 py-5">
+                          {/*
+                            `flex-1` makes this content block absorb any
+                            extra height the CSS grid gives the card (rows
+                            stretch to match the tallest sibling card), so
+                            the footer stays pinned flush to the bottom
+                            edge. Without it, shorter cards (e.g. TestPilot
+                            next to Derichebourg's longer bullet list) left
+                            blank space AFTER the footer, exposing the
+                            card's own rounded bottom corner below the
+                            footer's rounded-b-xl bar - a visible seam/gap.
+                            Mirrors the same `flex-1` already used on the
+                            back face's CardContent just below.
+                          */}
+                          <CardContent className="flex-1 space-y-6 px-6 py-5">
                             <div className="space-y-3">
                               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                                 {t(locale, data.labels.projectsHighlightsLabel)}
@@ -370,7 +383,8 @@ export function ProjectsSection({ locale, data }: ProjectsSectionProps) {
                 )}
               >
                 <div className={cn("absolute -top-12 left-8 h-28 w-28 rounded-full blur-3xl", activeTheme.glowSoft)} />
-                <div className="absolute right-6 top-6 rounded-full border border-border/50 bg-background/70 px-3 py-1 text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                {/* Kept on the left: the top-right corner is reserved for the dialog's close button everywhere. */}
+                <div className="absolute left-6 top-6 rounded-full border border-border/50 bg-background/70 px-3 py-1 text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
                   {t(locale, data.labels.projectsDetailsTitleLabel)}
                 </div>
                 <div className={cn("absolute -bottom-16 -right-16 h-44 w-44 rounded-full blur-3xl", activeTheme.glow)} />
