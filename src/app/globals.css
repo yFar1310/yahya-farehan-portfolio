@@ -269,22 +269,17 @@
 }
 
 /*
- * Light mode: a soft, airy blue tint on a near-white base, matching the
- * rest of the light theme's card treatments. This used to unconditionally
- * mix toward near-black (#05060f) regardless of theme, which looks like
- * "deep space" in dark mode but turns into a muddy, dirty gray-blue smear
- * in light mode - clashing hard against the clean white page around it.
+ * Light mode: a plain, pale off-white/blue-tinted base (no reliance on
+ * mixing medium-lightness accent colors at low alpha - that path was
+ * still reading as a dull medium gray-blue card instead of a light one).
+ * Uses --secondary/--muted directly, which are already tuned to be very
+ * light and slightly cool-toned in `:root`, plus a very light accent
+ * wash capped at a low opacity so it can never darken the base.
  */
 .globe-cosmos {
   background:
-    radial-gradient(circle at 50% 15%, color-mix(in oklab, var(--color-primary) 20%, transparent), transparent 58%),
-    radial-gradient(circle at 12% 88%, color-mix(in oklab, var(--color-chart-2) 16%, transparent), transparent 55%),
-    radial-gradient(circle at 90% 92%, color-mix(in oklab, var(--color-primary) 14%, transparent), transparent 52%),
-    linear-gradient(
-      to bottom,
-      color-mix(in oklab, var(--color-background) 97%, white),
-      var(--color-background)
-    );
+    radial-gradient(circle at 50% 10%, color-mix(in oklab, var(--color-accent) 55%, transparent), transparent 62%),
+    linear-gradient(to bottom, var(--color-secondary), var(--color-muted));
 }
 
 /* Dark mode: the original "deep space" treatment, mixing toward near-black. */
