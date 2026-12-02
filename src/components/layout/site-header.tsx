@@ -1,17 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Menu, X } from "lucide-react";
-import { motion } from "framer-motion";
-import { GitHubIcon, LinkedInIcon } from "@/components/shared/brand-icons";
-import { ProfileModal } from "@/components/shared/profile-modal";
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { LanguageToggle } from "@/components/shared/language-toggle";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { useActiveSection } from "@/hooks/use-active-section";
-import { cn } from "@/lib/utils";
 import type { Locale, NavItem, PortfolioData } from "@/types/portfolio";
 
 interface SiteHeaderProps {
@@ -21,242 +14,52 @@ interface SiteHeaderProps {
   profile: PortfolioData["profile"];
   githubUrl: string;
   linkedinUrl: string;
-  labels: {
-    languageSwitchLabel: string;
-    themeSwitchLabel: string;
-    menuLabel: string;
-    closeLabel: string;
-  };
+  labels: { languageSwitchLabel: string; themeSwitchLabel: string; menuLabel: string; closeLabel: string; };
 }
 
-export function SiteHeader({
-  locale,
-  onLocaleChange,
-  navItems,
-  profile,
-  githubUrl,
-  linkedinUrl,
-  labels,
-}: SiteHeaderProps) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [hoveredNavId, setHoveredNavId] = useState<string | null>(null);
-  const navAccent: Record<string, string> = {
-    hero: "bg-sky-400",
-    about: "bg-violet-400",
-    experience: "bg-cyan-400",
-    projects: "bg-emerald-400",
-    skills: "bg-amber-400",
-    education: "bg-indigo-400",
-    contact: "bg-orange-400",
-  };
-  const sectionIds = useMemo(() => navItems.map((item) => item.id), [navItems]);
+export function SiteHeader({ locale, onLocaleChange, navItems, labels }: SiteHeaderProps) {
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const sectionIds = useMemo(() => navItems.map(item => item.id), [navItems]);
   const activeSection = useActiveSection(sectionIds);
+  const mainItems = navItems.filter(item => item.id !== "hero" && item.id !== "contact");
 
-  const scrollToSection = (id: string) => {
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-      setMobileMenuOpen(false);
-    }
-  };
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 1100px)");
+    const closeOnDesktop = () => { if (media.matches) setOpen(false); };
+    media.addEventListener("change", closeOnDesktop);
+    return () => media.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { setOpen(false); menuButton.current?.focus(); }
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/40 bg-background/80 backdrop-blur-xl transition-colors duration-300 hover:border-primary/25">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-2.5">
-          <ProfileModal locale={locale} profile={profile} triggerVariant="avatar" />
-          <button
-            type="button"
-            onClick={() => scrollToSection("hero")}
-            className="group inline-flex items-center rounded-md px-1 text-sm font-semibold tracking-tight text-foreground transition-all duration-200 hover:text-primary"
-          >
-            <span className="hidden transition-transform duration-200 group-hover:translate-x-0.5 sm:inline">
-              Yahya Farehan
-            </span>
-          </button>
-        </div>
-
-        <nav className="hidden items-center gap-1 lg:flex">
-          {navItems.map((item) => {
-            const isActive = activeSection === item.id;
-            const isHovered = hoveredNavId === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => scrollToSection(item.id)}
-                onMouseEnter={() => setHoveredNavId(item.id)}
-                onMouseLeave={() => setHoveredNavId(null)}
-                className={cn(
-                  "relative overflow-hidden rounded-md px-3 py-2 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5",
-                  isActive
-                    ? "text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-                aria-current={isActive ? "page" : undefined}
-              >
-                {isActive ? (
-                  <motion.span
-                    layoutId="activeNavPill"
-                    className="absolute inset-0 rounded-md border border-primary/25 bg-secondary/85"
-                  />
-                ) : null}
-                {isHovered && !isActive ? (
-                  <motion.span
-                    layoutId="hoverNavPill"
-                    className="absolute inset-0 rounded-md border border-border/70 bg-secondary/60"
-                  />
-                ) : null}
-                <span className="relative z-10 inline-flex items-center gap-2">
-                  <span
-                    className={cn(
-                      "h-1.5 w-1.5 rounded-full transition-all duration-200",
-                      navAccent[item.id] ?? "bg-primary",
-                      isActive || isHovered ? "opacity-100" : "opacity-65"
-                    )}
-                    aria-hidden
-                  />
-                  {item.label[locale]}
-                </span>
-                {isActive ? (
-                  <motion.span
-                    layoutId="activeSectionIndicator"
-                    className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-primary"
-                  />
-                ) : null}
-              </button>
-            );
-          })}
+    <header className="site-header">
+      <div className="container header-inner">
+        <a href="#hero" className="wordmark" onClick={() => setOpen(false)} aria-label={locale === "fr" ? "Yahya Farehan — Accueil" : "Yahya Farehan — Home"}>
+          <span className="wordmark-monogram" aria-hidden="true">yf<span>.</span></span>
+          <span className="wordmark-name">Yahya<br />Farehan</span>
+        </a>
+        <nav className="desktop-nav" aria-label={locale === "fr" ? "Navigation principale" : "Main navigation"}>
+          {mainItems.map(item => <a key={item.id} href={`#${item.id}`} aria-current={activeSection === item.id ? "location" : undefined}>{item.label[locale]}</a>)}
         </nav>
-
-        <div className="hidden items-center gap-2 lg:flex">
-          <a
-            href={githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(
-              buttonVariants({ variant: "ghost", size: "icon-sm" }),
-              "text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:text-primary"
-            )}
-            aria-label="GitHub"
-          >
-            <GitHubIcon className="size-4" />
-          </a>
-          <a
-            href={linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(
-              buttonVariants({ variant: "ghost", size: "icon-sm" }),
-              "text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:text-primary"
-            )}
-            aria-label="LinkedIn"
-          >
-            <LinkedInIcon className="size-4" />
-          </a>
-          <LanguageToggle
-            locale={locale}
-            onChange={onLocaleChange}
-            ariaLabel={labels.languageSwitchLabel}
-          />
+        <div className="header-controls">
+          <LanguageToggle locale={locale} onChange={onLocaleChange} ariaLabel={labels.languageSwitchLabel} />
           <ThemeToggle ariaLabel={labels.themeSwitchLabel} />
-        </div>
-
-        <div className="flex items-center gap-2 lg:hidden">
-          <ThemeToggle ariaLabel={labels.themeSwitchLabel} />
-          <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-            <SheetTrigger
-              render={
-                <Button
-                  variant="outline"
-                  size="icon-sm"
-                  className="border-border/60 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/35 hover:bg-secondary/80"
-                  aria-label={labels.menuLabel}
-                />
-              }
-            >
-              <Menu />
-            </SheetTrigger>
-            <SheetContent side="right" showCloseButton={false} className="w-[88%] max-w-xs">
-              <div className="flex items-center justify-between px-4 pt-5">
-                <SheetTitle className="text-base">Yahya Farehan</SheetTitle>
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  onClick={() => setMobileMenuOpen(false)}
-                  aria-label={labels.closeLabel}
-                >
-                  <X />
-                </Button>
-              </div>
-
-              <div className="px-4">
-                <LanguageToggle
-                  locale={locale}
-                  onChange={onLocaleChange}
-                  ariaLabel={labels.languageSwitchLabel}
-                  compact
-                />
-              </div>
-
-              <Separator />
-
-              <nav className="grid gap-1 px-3 pb-4">
-                {navItems.map((item) => {
-                  const isActive = activeSection === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => scrollToSection(item.id)}
-                      className={cn(
-                        "flex items-center justify-between rounded-md px-3 py-2 text-left text-sm font-medium transition-all duration-200 hover:translate-x-0.5",
-                        isActive
-                          ? "border border-primary/20 bg-secondary text-foreground"
-                          : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
-                      )}
-                    >
-                      <span className="inline-flex items-center gap-2">
-                        <span
-                          className={cn(
-                            "h-1.5 w-1.5 rounded-full",
-                            navAccent[item.id] ?? "bg-primary"
-                          )}
-                          aria-hidden
-                        />
-                        {item.label[locale]}
-                      </span>
-                    </button>
-                  );
-                })}
-              </nav>
-
-              <Separator />
-
-              <div className="grid gap-2 p-4">
-                <a
-                  href={linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(buttonVariants({ variant: "outline" }), "w-full justify-start")}
-                >
-                  <LinkedInIcon className="size-4" />
-                  LinkedIn
-                </a>
-                <a
-                  href={githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(buttonVariants({ variant: "ghost" }), "w-full justify-start")}
-                >
-                  <GitHubIcon className="size-4" />
-                  GitHub
-                </a>
-              </div>
-            </SheetContent>
-          </Sheet>
+          <a className="header-contact" href="#contact">Contact <ArrowUpRight size={15} aria-hidden /></a>
+          <button ref={menuButton} type="button" className="icon-button menu-button" aria-label={open ? labels.closeLabel : labels.menuLabel} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>{open ? <X size={21} aria-hidden /> : <Menu size={21} aria-hidden />}</button>
         </div>
       </div>
+      <nav id="mobile-navigation" className="mobile-nav container" hidden={!open} aria-label={locale === "fr" ? "Navigation mobile" : "Mobile navigation"}>
+        {navItems.map((item, index) => <a key={item.id} href={`#${item.id}`} aria-current={activeSection === item.id ? "location" : undefined} onClick={() => setOpen(false)}><span className="nav-number" aria-hidden="true">{String(index).padStart(2, "0")}</span>{item.label[locale]}<ArrowUpRight size={18} aria-hidden /></a>)}
+      </nav>
     </header>
   );
 }

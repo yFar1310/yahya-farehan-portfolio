@@ -1,45 +1,7 @@
-import { InterestBadge } from "@/components/shared/interest-badge";
+import Link from "next/link";
+import { ArrowUp } from "lucide-react";
 
-interface SiteFooterProps {
-  locale: "fr" | "en";
-  name: string;
-  rights: string;
-  builtWith: string;
-  humanLabel: string;
-  interests: string[];
-}
-
-export function SiteFooter({
-  locale,
-  name,
-  rights,
-  builtWith,
-  humanLabel,
-  interests,
-}: SiteFooterProps) {
-  return (
-    <footer className="border-t border-border/50 bg-background/90 py-10">
-      <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 sm:px-6 lg:grid-cols-[1fr_auto] lg:items-center lg:px-8">
-        <div className="space-y-2">
-          <p className="text-sm text-muted-foreground">{builtWith}</p>
-          <p className="text-sm text-muted-foreground">
-            {name} (c) {new Date().getFullYear()} - {rights}
-          </p>
-        </div>
-
-        <div className="space-y-2">
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
-            {humanLabel}
-          </p>
-          <div className="flex flex-wrap items-center gap-2">
-            {interests.map((interest) => (
-              <InterestBadge key={interest} label={interest} />
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <span className="sr-only">{locale === "fr" ? "Pied de page" : "Footer"}</span>
-    </footer>
-  );
+interface SiteFooterProps { locale: "fr" | "en"; name: string; rights: string; builtWith: string; humanLabel: string; interests: string[]; }
+export function SiteFooter({ locale, name, rights }: SiteFooterProps) {
+  return <footer className="site-footer"><div className="container footer-inner"><a href="#hero" className="footer-wordmark" aria-label={locale === "fr" ? "Retour à l’accueil" : "Back to home"}>yf<span>.</span></a><p>© {new Date().getFullYear()} {name}<span>{rights}</span></p><a href="#hero" className="text-link">{locale === "fr" ? "Retour en haut" : "Back to top"}<ArrowUp size={15} aria-hidden /></a></div><div className="container footer-brand-credits"><Link href="/credits/">{locale === "fr" ? "Crédits des marques" : "Brand credits"}</Link></div></footer>;
 }

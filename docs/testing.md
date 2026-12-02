@@ -1,0 +1,15 @@
+# Testing and review
+
+Use the commands in [README](../README.md). Every test uses semantic roles where practical; stable section ids locate structural landmarks. Playwright runs Chromium, Firefox and WebKit. All test contexts prefer reduced motion. Nine viewport sizes (320 through 1920 CSS px) run once in Chromium; interaction journeys run across engines.
+
+Coverage includes identity, image loading, browser errors, native anchors/history/offsets, mobile disclosure/Escape/resize, French/English persistence and document language, themes, every case direct load/refresh/Back/return, public/private sources, real contact destinations, keyboard skip link, globe selection/text fallback and scroll behavior. The portrait is a static figure; project details are pages, so the former dialog suites no longer apply. No external contact messages are sent.
+
+Brand regression verifies actual light/dark file switches for ENSIIE, Évry, WebTales, Clerk and Cloudflare. It also checks the owner-confirmed IMSD toolkit and the bilingual attribution page.
+
+Axe checks WCAG 2 A/AA, 2.1 AA and 2.2 AA rules on the homepage and a case study in both themes. Automated scans do not certify WCAG conformance. Manual visual review covers portrait crop, hierarchy, contrast, long translations and mobile reflow. Keyboard journeys test focus and native navigation; screen-reader testing and physical touch devices remain separate follow-ups.
+
+Visual tests use Chromium/macOS, controlled locale/theme, reduced motion and settled fonts. Hero/full-page snapshots cover both locales, themes and desktop/mobile; case-study and mobile-navigation snapshots add representative detail coverage. `scripts/capture-review.mjs` also creates section-level review captures; persistent navigation is positioned at the document origin for those standalone section crops so it cannot cover section content. Actual hero/menu/full-page snapshots preserve the real header behavior. Run visual creation and comparison sequentially: concurrent commands share report/output directories. Inspect screenshots before approving updates. The baseline mobile screenshot captured a transitional entrance animation and is explicitly not a settled before comparison.
+
+For deployment checks, build with `GITHUB_ACTIONS=true` and the real `GITHUB_REPOSITORY`, serve `out/` with `STATIC_BASE_PATH`, and point Playwright at the resulting prefixed URL. `test:static` checks rendered internal href/src references, anchors and CSS asset URLs for each exported route. The local static server returns the exported 404 for unknown paths.
+
+`node scripts/performance-check.mjs` measures three fresh contexts per desktop/mobile emulation with cache disabled. It records LCP, CLS, FCP, resource sizes and language-click completion. It is an unthrottled local laboratory diagnostic, not Lighthouse or real-user Core Web Vitals. No field INP or baseline performance comparison is claimed. Actual results, constraints and remaining findings are in [final audit](audit/final-audit.md).

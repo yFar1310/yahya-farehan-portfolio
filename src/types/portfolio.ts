@@ -36,6 +36,7 @@ export interface AboutContent {
 }
 
 export interface ExperienceItem {
+  id: string;
   company: string;
   role: LocalizedString;
   period: LocalizedString;
@@ -43,11 +44,20 @@ export interface ExperienceItem {
   summary: LocalizedString;
   bullets: LocalizedStringArray;
   tech: string[];
+  employmentType?: LocalizedString;
   /** Optional highlight tag rendered next to the company badge (e.g. "International Mobility"). */
   tag?: LocalizedString;
 }
 
+export type ProjectCategory = "product" | "engineering" | "data" | "academic";
+
 export interface ProjectItem {
+  id: string;
+  slug: string;
+  categories: ProjectCategory[];
+  visibility: "published" | "draft";
+  confidentiality: "private-source" | "public-source";
+  role: LocalizedString;
   title: string;
   status: LocalizedString;
   summary: LocalizedString;
@@ -58,16 +68,26 @@ export interface ProjectItem {
     contributions: LocalizedStringArray;
     architecture: LocalizedStringArray;
     engineeringFocus: LocalizedStringArray;
+    problem?: LocalizedString;
+    decisions?: LocalizedStringArray;
+    validation?: LocalizedString;
+    lessons?: LocalizedString;
   };
   github?: string;
 }
 
 export interface SkillGroup {
+  id: string;
   category: LocalizedString;
   items: string[];
+  localizedItems?: LocalizedStringArray;
+  description?: LocalizedString;
+  scope?: LocalizedString;
+  evidenceSlug?: string;
 }
 
 export interface EducationItem {
+  id: string;
   institution: LocalizedString;
   degree: LocalizedString;
   period: LocalizedString;

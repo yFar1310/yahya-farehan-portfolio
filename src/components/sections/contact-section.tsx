@@ -1,73 +1,13 @@
-import { GitHubIcon, LinkedInIcon } from "@/components/shared/brand-icons";
-import { Reveal } from "@/components/shared/reveal";
-import { SectionHeading } from "@/components/shared/section-heading";
-import { SpotlightCard } from "@/components/shared/spotlight-card";
-import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+import { ArrowUpRight } from "lucide-react";
 import type { Locale, PortfolioData } from "@/types/portfolio";
 import { t } from "@/types/portfolio";
 
-interface ContactSectionProps {
-  locale: Locale;
-  data: PortfolioData;
-}
+const copy = {
+  fr: { kicker: "La suite commence par un échange.", title: "Construisons quelque chose", italic: "qui a du sens.", lead: "Un projet, une question, une perspective à partager ? Parlons produit, ingénierie et de ce que nous pourrions construire ensemble.", cta: "Échangeons sur LinkedIn", github: "Explorer mon GitHub", location: "France · Ouvert au dialogue, ici et ailleurs." },
+  en: { kicker: "What comes next starts with a conversation.", title: "Let’s build something", italic: "meaningful.", lead: "A project, a question, a perspective to share? Let’s talk about product, engineering, and what we could build together.", cta: "Connect on LinkedIn", github: "Explore my GitHub", location: "France · Open to conversations, near and far." },
+};
 
-export function ContactSection({ locale, data }: ContactSectionProps) {
-  const { profile, contact, labels } = data;
-
-  return (
-    <section id="contact" className="scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8">
-      <div className="mx-auto w-full max-w-6xl space-y-10">
-        <Reveal>
-          <SectionHeading
-            index={6}
-            eyebrow={t(locale, labels.contactEyebrow)}
-            title={t(locale, contact.heading)}
-            description={t(locale, contact.lead)}
-            className="mx-0 max-w-none"
-          />
-        </Reveal>
-
-        <Reveal>
-          <SpotlightCard className="rounded-xl">
-          <Card className="border-border/60 bg-card/75 py-6 transition-all duration-300 hover:border-primary/30 hover:bg-card/85 hover:shadow-[0_18px_40px_-26px_rgba(0,0,0,0.6)]">
-            <CardContent className="grid gap-8 px-6 sm:px-8 md:grid-cols-[minmax(0,1fr)_minmax(260px,340px)] md:items-start lg:gap-10">
-              <div className="space-y-4">
-                <p className="max-w-[72ch] text-base leading-relaxed text-muted-foreground text-pretty">
-                  {t(locale, contact.availability)}
-                </p>
-
-                <p className="pt-1 text-xs uppercase tracking-[0.12em] text-muted-foreground">
-                  {t(locale, labels.contactQuickLabel)}
-                </p>
-              </div>
-
-              <div className="grid w-full gap-2 md:justify-self-end sm:w-auto sm:min-w-72">
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(buttonVariants({ size: "lg" }), "w-full justify-between")}
-                >
-                  {t(locale, contact.linkedInCta)}
-                  <LinkedInIcon className="size-4" />
-                </a>
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full justify-between")}
-                >
-                  {t(locale, contact.githubCta)}
-                  <GitHubIcon className="size-4" />
-                </a>
-              </div>
-            </CardContent>
-          </Card>
-          </SpotlightCard>
-        </Reveal>
-      </div>
-    </section>
-  );
+export function ContactSection({ locale, data }: { locale: Locale; data: PortfolioData }) {
+  const text = copy[locale];
+  return <section id="contact" className="contact-section" aria-labelledby="contact-title"><div className="container"><div className="contact-topline"><span className="eyebrow">06 — {t(locale, data.labels.contactEyebrow)}</span><span className="eyebrow contact-invitation">{text.kicker}</span></div><div className="contact-grid"><h2 id="contact-title">{text.title}<br /><em>{text.italic}</em></h2><ArrowUpRight className="contact-big-arrow" size={90} strokeWidth={0.8} aria-hidden /></div><p className="contact-lead">{text.lead}</p><div className="contact-actions"><a href={data.profile.linkedin} className="button-primary" target="_blank" rel="noopener noreferrer">{text.cta}<ArrowUpRight size={18} aria-hidden /></a><a href={data.profile.github} className="text-link" target="_blank" rel="noopener noreferrer">{text.github}<ArrowUpRight size={17} aria-hidden /></a></div><p className="contact-location">{text.location}</p></div></section>;
 }

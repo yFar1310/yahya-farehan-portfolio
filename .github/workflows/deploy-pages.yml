@@ -35,8 +35,40 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
       - name: Build static site
         run: npm run build
+
+      - name: Validate export and browser journeys
+        shell: bash
+        run: |
+          repository_name="${GITHUB_REPOSITORY#*/}"
+          case "$repository_name" in
+            *.github.io) export STATIC_BASE_PATH="" ;;
+            *) export STATIC_BASE_PATH="/$repository_name" ;;
+          esac
+          npm run test:static
+          npx playwright install --with-deps chromium
+          npm run preview > /tmp/portfolio-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid"' EXIT
+          export PLAYWRIGHT_BASE_URL="http://127.0.0.1:4173${STATIC_BASE_PATH}/"
+          node --input-type=module -e 'for(let attempt=0;attempt<30;attempt++){try{const response=await fetch(process.env.PLAYWRIGHT_BASE_URL);if(response.ok)process.exit(0)}catch{}await new Promise(resolve=>setTimeout(resolve,300))}process.exit(1)'
+          npm run test:e2e -- --project chromium --grep-invert @visual
+
+      - name: Upload test diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-diagnostics
+          path: |
+            test-results/
+            playwright-report/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Playwright run output (approved snapshots are tracked)
+/test-results/
+/playwright-report/

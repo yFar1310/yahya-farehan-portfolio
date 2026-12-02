@@ -1,116 +1,74 @@
-# Yahya Farehan Portfolio
+# Yahya Farehan — portfolio
 
-Premium personal portfolio built with Next.js, TypeScript, Tailwind CSS, Framer Motion, shadcn/ui, and Lucide icons.
+Bilingual editorial portfolio for Technical Product Management, software engineering and an ongoing data-science education. Next.js 16.2.1, React 19, TypeScript, Tailwind CSS v4 and static GitHub Pages export.
 
-## Tech Stack
+## Develop
 
-- Next.js (App Router)
-- TypeScript
-- Tailwind CSS
-- Framer Motion
-- shadcn/ui
-- Lucide React
-- next-themes (dark/light switch)
-
-## Features
-
-- Dark theme by default + light theme switch
-- French by default + English switch
-- Responsive premium UI (mobile + desktop)
-- Sticky navbar with active section highlighting
-- Animated section reveals and hover transitions
-- Structured sections for recruiters:
-  - Hero
-  - About
-  - Experience
-  - Featured Projects
-  - Skills
-  - Education
-  - Contact
-- SEO metadata configured in `src/app/layout.tsx`
-- Centralized and typed content in `src/data/portfolio.ts`
-
-## Project Structure
-
-```text
-src/
-  app/
-    globals.css
-    layout.tsx
-    page.tsx
-  components/
-    layout/
-      site-footer.tsx
-      site-header.tsx
-    providers/
-      theme-provider.tsx
-    sections/
-      about-section.tsx
-      contact-section.tsx
-      education-section.tsx
-      experience-section.tsx
-      hero-section.tsx
-      projects-section.tsx
-      skills-section.tsx
-    shared/
-      language-toggle.tsx
-      reveal.tsx
-      section-heading.tsx
-      theme-toggle.tsx
-    ui/
-      ...shadcn components
-    portfolio-page.tsx
-  data/
-    portfolio.ts
-  hooks/
-    use-active-section.ts
-  lib/
-    utils.ts
-  types/
-    portfolio.ts
+```sh
+npm ci
+npm run dev -- --hostname 127.0.0.1
 ```
 
-## Run Locally
+Open http://127.0.0.1:3000/. Development uses Next.js’s supported Webpack mode after repeated Turbopack dynamic-chunk failures in local verification; the production static build retains its existing default bundler. The installed framework has local documentation in `node_modules/next/dist/docs/`; read `AGENTS.md` before changing framework code.
 
-```bash
-npm install
-npm run dev
-```
+## Build and preview
 
-Open `http://localhost:3000`.
-
-## Customization
-
-- Update profile and section data in `src/data/portfolio.ts`
-- Replace portfolio placeholder link in `src/data/portfolio.ts` (`profile.portfolio`)
-- Adjust SEO metadata in `src/app/layout.tsx`
-- Add project screenshots inside project cards (`src/components/sections/projects-section.tsx`)
-- Add live demo links by extending project items in `src/types/portfolio.ts` and `src/data/portfolio.ts`
-
-## Build
-
-```bash
+```sh
 npm run build
-npm run start
+npm run preview
 ```
 
-## Deploy on GitHub Pages
+The preview serves `out/` at http://127.0.0.1:4173/. `npm start` is the same static server. A persistent Next.js server is not required.
 
-This project is configured for GitHub Pages static deployment using:
+To reproduce this repository's actual GitHub Pages subdirectory:
 
-- `next.config.ts` with `output: "export"`
-- GitHub Actions workflow: `.github/workflows/deploy-pages.yml`
+```sh
+GITHUB_ACTIONS=true GITHUB_REPOSITORY=yFar1310/yahya-farehan-portfolio npm run build
+STATIC_BASE_PATH=/yahya-farehan-portfolio npm run test:static
+STATIC_BASE_PATH=/yahya-farehan-portfolio npm run preview
+```
 
-### Recommended repository naming
+Open http://127.0.0.1:4173/yahya-farehan-portfolio/. Test nested project URLs directly and refresh them. Stop a running development server before production verification to avoid stale development chunks. The static server is a local QA utility; GitHub Pages hosts the exported files in production.
 
-- If you want root URL: `https://yFar1310.github.io/`
-  - Repository must be: `yFar1310.github.io`
-- If you use another repository name (example: `yahya-farehan-portfolio`)
-  - URL will be: `https://yFar1310.github.io/yahya-farehan-portfolio/`
+## Verify
 
-### First-time setup
+```sh
+npm run lint
+npm run typecheck
+npx playwright install chromium firefox webkit
+npm run test:e2e -- --grep-invert @visual
+npm run test:a11y -- --project chromium
+```
 
-1. Create the repository on GitHub.
-2. Push `main` branch.
-3. On GitHub: `Settings -> Pages -> Source = GitHub Actions`.
-4. Wait for the workflow **Deploy to GitHub Pages** to finish.
+Playwright starts/reuses the development server by default. To test the running export:
+
+```sh
+PLAYWRIGHT_BASE_URL=http://127.0.0.1:4173/yahya-farehan-portfolio/ npm run test:e2e -- --grep-invert @visual
+PLAYWRIGHT_BASE_URL=http://127.0.0.1:4173/yahya-farehan-portfolio/ npm run test:visual -- --project chromium
+PLAYWRIGHT_BASE_URL=http://127.0.0.1:4173/yahya-farehan-portfolio/ node scripts/performance-check.mjs
+```
+
+Visual tests must target the running production export with `PLAYWRIGHT_BASE_URL`, as shown above; the complete `npm test` suite includes visual comparisons. For development-only functional checks, use `--grep-invert @visual`. Visual baselines use Chromium on macOS and live beside the tests. Review changes manually before updating them with `--update-snapshots`; other platforms may need separate approved baselines. Traces and the HTML report are ignored run artifacts.
+
+## Content and architecture
+
+- `src/data/portfolio.ts` and `src/types/portfolio.ts`: typed bilingual professional content, verified facts, stable ids, project slugs and publication status.
+- `src/components/sections/`: semantic homepage sections and local typed editorial/interface copy.
+- `src/app/projects/[slug]/`: five case studies generated at build time with unique metadata and canonical URLs. No runtime route server.
+- `src/hooks/use-locale.ts`: shared, persisted language preference with French prerendering and correct document language. English metadata is not separately indexed because locales share URLs.
+- `src/app/globals.css`: theme tokens, editorial layout and responsive styles; case-study styles stay beside the case component.
+- `src/data/brands.ts` and `public/logos/`: authentic local company/university/technology marks, with responsive contain sizing and original colors. `/credits/` carries public attribution. See [brand sources and usage requirements](docs/brand-assets.md); publication permissions remain unverified where rights holders require written consent.
+- `public/images/profile/`: owner-supplied portrait optimized before deployment. `public/fonts/`: self-hosted Manrope with its license.
+- The globe loads COBE only on visibility, offers a full text journey and respects reduced motion. Project diagrams are conceptual illustrations, not product screenshots.
+
+No CV button, email address, contact form or unverified professional metric is published. Exact role transition dates remain an editorial follow-up. There is no tracking or external contact backend.
+
+## Deploy
+
+`.github/workflows/deploy-pages.yml` installs with the lockfile, validates, builds and uploads `out/` to GitHub Pages. `next.config.ts` derives `basePath`, asset prefix and `NEXT_PUBLIC_BASE_PATH` from the repository name. Do not remove `output: "export"`, `trailingSlash` or static image configuration without changing the hosting design.
+
+The workflow deploys when an authorized push reaches `main`, or when manually dispatched. Configure repository **Settings → Pages → Source → GitHub Actions**. The owner authorized publishing this revision to `main` after local verification. Check the latest GitHub Actions run for the current deployment result.
+
+## Handover
+
+See [baseline audit](docs/audit/baseline-audit.md), [final audit](docs/audit/final-audit.md), [design system](docs/design-system.md), [content and asset guide](docs/content-guide.md), and [testing notes](docs/testing.md). Dependency advisories and their relevance to the static deployment are recorded in the final audit; no forced upgrades were applied.

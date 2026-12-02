@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-02",
+  "status": "Local verification complete; owner authorized publication to main afterward.",
+  "lint": "passed",
+  "typecheck": "passed",
+  "githubPagesBuild": "passed",
+  "staticExport": {
+    "basePath": "/yahya-farehan-portfolio",
+    "htmlFilesChecked": 8,
+    "exportedFilesChecked": 143,
+    "status": "passed"
+  },
+  "fullBrowserRegressionBeforeFinalImsdExpansion": {
+    "passed": 102,
+    "skipped": 60,
+    "failed": 0
+  },
+  "imsdBrandReflowAccessibilityRegression": {
+    "passed": 27,
+    "skipped": 24,
+    "failed": 0
+  },
+  "finalControlBrandAccessibilityRegression": {
+    "passed": 21,
+    "skipped": 6,
+    "failed": 0
+  },
+  "finalVisualComparisons": {
+    "passed": 17,
+    "failed": 0
+  },
+  "localRootJourneys": {
+    "passed": 5,
+    "failed": 0,
+    "developmentBundler": "Webpack"
+  },
+  "skips": "Engine-independent content, viewport, axe and Chromium-reference snapshots run once; Chromium CDP throttling is browser-specific.",
+  "browserEngines": [
+    "Chromium",
+    "Firefox",
+    "WebKit"
+  ],
+  "viewportWidths": [
+    320,
+    375,
+    390,
+    430,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "axe": "No violations detected in homepage, DAM case study and credits, light/dark. Not a WCAG certification.",
+  "git": "Verification records predate the authorized commit and push. Consult Git history and GitHub Actions for publication status."
+}

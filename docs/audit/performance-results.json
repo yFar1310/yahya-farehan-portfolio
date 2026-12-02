@@ -1,0 +1,485 @@
+{
+  "generatedAt": "2026-12-02T13:36:24.401Z",
+  "methodology": {
+    "tool": "Playwright Chromium browser performance APIs; this is not Lighthouse",
+    "browserVersion": "159.0.8154.6",
+    "nodeVersion": "v24.19.0",
+    "platform": "darwin",
+    "target": "http://127.0.0.1:4173/yahya-farehan-portfolio/",
+    "samplesPerVariant": 3,
+    "context": "New browser context for each sample; HTTP cache disabled with CDP; service workers blocked; samples run sequentially",
+    "pageState": "French, light theme, reduced motion; first viewport only; waits for page load, document fonts, hero portrait decode and two animation frames",
+    "network": "No network throttling; local server when using the default URL",
+    "cpu": "No CPU throttling; host load is uncontrolled",
+    "mobile": "Chromium viewport/touch/DPR emulation; not a physical mobile device or Safari",
+    "lcp": "Latest observed initial-viewport LCP candidate before interaction or scrolling; not a field metric",
+    "cls": "Maximum layout-shift session-window score before the loading snapshot, excluding recent-input shifts",
+    "resources": "PerformanceResourceTiming entries observed at the initial loading snapshot, excluding later lazy loads and user exploration; document sizes are reported separately",
+    "interaction": "Trusted button click: capture-handler start until the document language attribute changes to English; excludes automation dispatch overhead and is not INP",
+    "limitations": [
+      "No Lighthouse score or field Core Web Vitals are claimed.",
+      "No comparable before-redesign production performance run was captured.",
+      "Loading metrics describe this controlled snapshot, not an entire browsing session."
+    ]
+  },
+  "summary": {
+    "desktop": {
+      "samples": 3,
+      "lcpMs": {
+        "min": 164,
+        "median": 172,
+        "max": 416
+      },
+      "fcpMs": {
+        "min": 164,
+        "median": 172,
+        "max": 416
+      },
+      "cls": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "navigationDurationMs": {
+        "min": 89.7,
+        "median": 94.9,
+        "max": 507.3
+      },
+      "initialResourceEncodedBytes": {
+        "min": 793993,
+        "median": 793993,
+        "max": 793993
+      },
+      "languageUpdateMs": {
+        "min": 6.1,
+        "median": 6.6,
+        "max": 8.9
+      }
+    },
+    "mobile-emulated": {
+      "samples": 3,
+      "lcpMs": {
+        "min": 136,
+        "median": 152,
+        "max": 164
+      },
+      "fcpMs": {
+        "min": 136,
+        "median": 152,
+        "max": 164
+      },
+      "cls": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "navigationDurationMs": {
+        "min": 68.7,
+        "median": 73,
+        "max": 79
+      },
+      "initialResourceEncodedBytes": {
+        "min": 782465,
+        "median": 782465,
+        "max": 782465
+      },
+      "languageUpdateMs": {
+        "min": 5.4,
+        "median": 6.1,
+        "max": 6.1
+      }
+    }
+  },
+  "results": [
+    {
+      "variant": "desktop",
+      "sample": 1,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "observedAtMs": 695.8000000119209,
+      "lcp": {
+        "startTimeMs": 416,
+        "renderTimeMs": 416,
+        "loadTimeMs": 224.80000001192093,
+        "size": 196940,
+        "url": "http://127.0.0.1:4173/yahya-farehan-portfolio/images/profile/yahya-portrait.webp",
+        "element": {
+          "tag": "img",
+          "id": null
+        }
+      },
+      "cls": 0,
+      "fcpMs": 416,
+      "navigation": {
+        "durationMs": 507.30000001192093,
+        "domContentLoadedMs": 210.19999998807907,
+        "loadEventEndMs": 507.30000001192093,
+        "documentTransferBytes": 60726,
+        "documentEncodedBodyBytes": 60426,
+        "documentDecodedBodyBytes": 60426
+      },
+      "resources": {
+        "count": 21,
+        "transferBytes": 800293,
+        "encodedBodyBytes": 793993,
+        "decodedBodyBytes": 793993,
+        "byInitiator": {
+          "link": {
+            "count": 5,
+            "transferBytes": 147494,
+            "encodedBodyBytes": 145994,
+            "decodedBodyBytes": 145994
+          },
+          "script": {
+            "count": 11,
+            "transferBytes": 626241,
+            "encodedBodyBytes": 622941,
+            "decodedBodyBytes": 622941
+          },
+          "img": {
+            "count": 5,
+            "transferBytes": 26558,
+            "encodedBodyBytes": 25058,
+            "decodedBodyBytes": 25058
+          }
+        }
+      },
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+      "languageInteraction": {
+        "metric": "click-event-to-document-language-update",
+        "durationMs": 8.900000035762787,
+        "completion": "document.lang=en"
+      },
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "variant": "desktop",
+      "sample": 2,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "observedAtMs": 267.0999999642372,
+      "lcp": {
+        "startTimeMs": 172,
+        "renderTimeMs": 172,
+        "loadTimeMs": 27,
+        "size": 196940,
+        "url": "http://127.0.0.1:4173/yahya-farehan-portfolio/images/profile/yahya-portrait.webp",
+        "element": {
+          "tag": "img",
+          "id": null
+        }
+      },
+      "cls": 0,
+      "fcpMs": 172,
+      "navigation": {
+        "durationMs": 94.89999997615814,
+        "domContentLoadedMs": 21.30000001192093,
+        "loadEventEndMs": 94.89999997615814,
+        "documentTransferBytes": 60726,
+        "documentEncodedBodyBytes": 60426,
+        "documentDecodedBodyBytes": 60426
+      },
+      "resources": {
+        "count": 21,
+        "transferBytes": 800293,
+        "encodedBodyBytes": 793993,
+        "decodedBodyBytes": 793993,
+        "byInitiator": {
+          "link": {
+            "count": 5,
+            "transferBytes": 147494,
+            "encodedBodyBytes": 145994,
+            "decodedBodyBytes": 145994
+          },
+          "script": {
+            "count": 11,
+            "transferBytes": 626241,
+            "encodedBodyBytes": 622941,
+            "decodedBodyBytes": 622941
+          },
+          "img": {
+            "count": 5,
+            "transferBytes": 26558,
+            "encodedBodyBytes": 25058,
+            "decodedBodyBytes": 25058
+          }
+        }
+      },
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+      "languageInteraction": {
+        "metric": "click-event-to-document-language-update",
+        "durationMs": 6.600000023841858,
+        "completion": "document.lang=en"
+      },
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "variant": "desktop",
+      "sample": 3,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "observedAtMs": 263,
+      "lcp": {
+        "startTimeMs": 164,
+        "renderTimeMs": 164,
+        "loadTimeMs": 27.899999976158142,
+        "size": 196940,
+        "url": "http://127.0.0.1:4173/yahya-farehan-portfolio/images/profile/yahya-portrait.webp",
+        "element": {
+          "tag": "img",
+          "id": null
+        }
+      },
+      "cls": 0,
+      "fcpMs": 164,
+      "navigation": {
+        "durationMs": 89.69999998807907,
+        "domContentLoadedMs": 19.80000001192093,
+        "loadEventEndMs": 89.69999998807907,
+        "documentTransferBytes": 60726,
+        "documentEncodedBodyBytes": 60426,
+        "documentDecodedBodyBytes": 60426
+      },
+      "resources": {
+        "count": 21,
+        "transferBytes": 800293,
+        "encodedBodyBytes": 793993,
+        "decodedBodyBytes": 793993,
+        "byInitiator": {
+          "link": {
+            "count": 5,
+            "transferBytes": 147494,
+            "encodedBodyBytes": 145994,
+            "decodedBodyBytes": 145994
+          },
+          "script": {
+            "count": 11,
+            "transferBytes": 626241,
+            "encodedBodyBytes": 622941,
+            "decodedBodyBytes": 622941
+          },
+          "img": {
+            "count": 5,
+            "transferBytes": 26558,
+            "encodedBodyBytes": 25058,
+            "decodedBodyBytes": 25058
+          }
+        }
+      },
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+      "languageInteraction": {
+        "metric": "click-event-to-document-language-update",
+        "durationMs": 6.100000023841858,
+        "completion": "document.lang=en"
+      },
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "variant": "mobile-emulated",
+      "sample": 1,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 3,
+      "observedAtMs": 246.5,
+      "lcp": {
+        "startTimeMs": 152,
+        "renderTimeMs": 152,
+        "loadTimeMs": 27,
+        "size": 47476,
+        "url": "http://127.0.0.1:4173/yahya-farehan-portfolio/images/profile/yahya-portrait.webp",
+        "element": {
+          "tag": "img",
+          "id": null
+        }
+      },
+      "cls": 0,
+      "fcpMs": 152,
+      "navigation": {
+        "durationMs": 73,
+        "domContentLoadedMs": 20.19999998807907,
+        "loadEventEndMs": 73,
+        "documentTransferBytes": 60726,
+        "documentEncodedBodyBytes": 60426,
+        "documentDecodedBodyBytes": 60426
+      },
+      "resources": {
+        "count": 18,
+        "transferBytes": 787865,
+        "encodedBodyBytes": 782465,
+        "decodedBodyBytes": 782465,
+        "byInitiator": {
+          "link": {
+            "count": 5,
+            "transferBytes": 147494,
+            "encodedBodyBytes": 145994,
+            "decodedBodyBytes": 145994
+          },
+          "script": {
+            "count": 11,
+            "transferBytes": 626241,
+            "encodedBodyBytes": 622941,
+            "decodedBodyBytes": 622941
+          },
+          "img": {
+            "count": 2,
+            "transferBytes": 14130,
+            "encodedBodyBytes": 13530,
+            "decodedBodyBytes": 13530
+          }
+        }
+      },
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+      "languageInteraction": {
+        "metric": "click-event-to-document-language-update",
+        "durationMs": 6.100000023841858,
+        "completion": "document.lang=en"
+      },
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "variant": "mobile-emulated",
+      "sample": 2,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 3,
+      "observedAtMs": 210.5,
+      "lcp": {
+        "startTimeMs": 136,
+        "renderTimeMs": 136,
+        "loadTimeMs": 20.900000035762787,
+        "size": 47476,
+        "url": "http://127.0.0.1:4173/yahya-farehan-portfolio/images/profile/yahya-portrait.webp",
+        "element": {
+          "tag": "img",
+          "id": null
+        }
+      },
+      "cls": 0,
+      "fcpMs": 136,
+      "navigation": {
+        "durationMs": 68.69999998807907,
+        "domContentLoadedMs": 15.400000035762787,
+        "loadEventEndMs": 68.69999998807907,
+        "documentTransferBytes": 60726,
+        "documentEncodedBodyBytes": 60426,
+        "documentDecodedBodyBytes": 60426
+      },
+      "resources": {
+        "count": 18,
+        "transferBytes": 787865,
+        "encodedBodyBytes": 782465,
+        "decodedBodyBytes": 782465,
+        "byInitiator": {
+          "link": {
+            "count": 5,
+            "transferBytes": 147494,
+            "encodedBodyBytes": 145994,
+            "decodedBodyBytes": 145994
+          },
+          "script": {
+            "count": 11,
+            "transferBytes": 626241,
+            "encodedBodyBytes": 622941,
+            "decodedBodyBytes": 622941
+          },
+          "img": {
+            "count": 2,
+            "transferBytes": 14130,
+            "encodedBodyBytes": 13530,
+            "decodedBodyBytes": 13530
+          }
+        }
+      },
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+      "languageInteraction": {
+        "metric": "click-event-to-document-language-update",
+        "durationMs": 5.400000035762787,
+        "completion": "document.lang=en"
+      },
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "variant": "mobile-emulated",
+      "sample": 3,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 3,
+      "observedAtMs": 279.39999997615814,
+      "lcp": {
+        "startTimeMs": 164,
+        "renderTimeMs": 164,
+        "loadTimeMs": 23.30000001192093,
+        "size": 47476,
+        "url": "http://127.0.0.1:4173/yahya-farehan-portfolio/images/profile/yahya-portrait.webp",
+        "element": {
+          "tag": "img",
+          "id": null
+        }
+      },
+      "cls": 0,
+      "fcpMs": 164,
+      "navigation": {
+        "durationMs": 79,
+        "domContentLoadedMs": 17.19999998807907,
+        "loadEventEndMs": 79,
+        "documentTransferBytes": 60726,
+        "documentEncodedBodyBytes": 60426,
+        "documentDecodedBodyBytes": 60426
+      },
+      "resources": {
+        "count": 18,
+        "transferBytes": 787865,
+        "encodedBodyBytes": 782465,
+        "decodedBodyBytes": 782465,
+        "byInitiator": {
+          "link": {
+            "count": 5,
+            "transferBytes": 147494,
+            "encodedBodyBytes": 145994,
+            "decodedBodyBytes": 145994
+          },
+          "script": {
+            "count": 11,
+            "transferBytes": 626241,
+            "encodedBodyBytes": 622941,
+            "decodedBodyBytes": 622941
+          },
+          "img": {
+            "count": 2,
+            "transferBytes": 14130,
+            "encodedBodyBytes": 13530,
+            "decodedBodyBytes": 13530
+          }
+        }
+      },
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+      "languageInteraction": {
+        "metric": "click-event-to-document-language-update",
+        "durationMs": 6.099999964237213,
+        "completion": "document.lang=en"
+      },
+      "pageErrors": [],
+      "failedRequests": []
+    }
+  ]
+}

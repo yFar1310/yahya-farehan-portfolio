@@ -1,8 +1,6 @@
 "use client";
 
-import { Languages } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { useSyncExternalStore } from "react";
 import type { Locale } from "@/types/portfolio";
 
 interface LanguageToggleProps {
@@ -12,42 +10,13 @@ interface LanguageToggleProps {
   compact?: boolean;
 }
 
-export function LanguageToggle({
-  locale,
-  onChange,
-  ariaLabel,
-  compact = false,
-}: LanguageToggleProps) {
+export function LanguageToggle({ locale, onChange, ariaLabel }: LanguageToggleProps) {
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   return (
-    <div
-      role="group"
-      aria-label={ariaLabel}
-      className={cn(
-        "inline-flex items-center rounded-lg border border-border/60 bg-card/60 p-1",
-        compact ? "gap-1" : "gap-1.5"
-      )}
-    >
-      {!compact ? (
-        <Languages className="size-3.5 text-muted-foreground" aria-hidden />
-      ) : null}
-      <Button
-        size="sm"
-        variant={locale === "fr" ? "secondary" : "ghost"}
-        className="h-7 px-2 text-xs"
-        onClick={() => onChange("fr")}
-        aria-pressed={locale === "fr"}
-      >
-        FR
-      </Button>
-      <Button
-        size="sm"
-        variant={locale === "en" ? "secondary" : "ghost"}
-        className="h-7 px-2 text-xs"
-        onClick={() => onChange("en")}
-        aria-pressed={locale === "en"}
-      >
-        EN
-      </Button>
+    <div role="group" aria-label={ariaLabel} className="language-switch">
+      <button type="button" disabled={!mounted} lang="fr" onClick={() => onChange("fr")} aria-pressed={locale === "fr"}>FR</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" disabled={!mounted} lang="en" onClick={() => onChange("en")} aria-pressed={locale === "en"}>EN</button>
     </div>
   );
 }
