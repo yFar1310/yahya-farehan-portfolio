@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowLeft, BookOpen, CodeXml, FolderOpen, MessageCircle } from "lucide-react";
 import { OrganizationLogo, TechnologyLabel } from "@/components/shared/brand-logo";
+import { SiteWordmark } from "@/components/shared/site-wordmark";
 import { LanguageToggle } from "@/components/shared/language-toggle";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
+import { ProjectIcon } from "@/components/shared/project-icon";
 import { ProjectVisual } from "@/components/shared/project-visual";
 import { portfolioData } from "@/data/portfolio";
 import { useLocale } from "@/hooks/use-locale";
@@ -54,7 +56,7 @@ export function CaseStudyPage({ project }: { project: ProjectItem }) {
       <a href="#case-content" className="case-skip">{text.skip}</a>
       <header className="case-header">
         <div className="container case-header-inner">
-          <Link href="/" className="case-wordmark" aria-label={`${portfolioData.profile.name} — ${text.home}`}>Yahya Farehan<span aria-hidden="true">.</span></Link>
+          <SiteWordmark locale={locale} />
           <div className="case-controls">
             <LanguageToggle locale={locale} onChange={setLocale} ariaLabel={t(locale, portfolioData.labels.languageSwitchLabel)} compact />
             <ThemeToggle ariaLabel={t(locale, portfolioData.labels.themeSwitchLabel)} />
@@ -99,12 +101,12 @@ export function CaseStudyPage({ project }: { project: ProjectItem }) {
             {project.details.validation && <section className="case-section"><h2>{text.validation}</h2><p>{t(locale, project.details.validation)}</p></section>}
             {project.details.lessons && <section id="lessons" className="case-section case-lessons"><span className="eyebrow">05</span><h2>{text.lessons}</h2><p>{t(locale, project.details.lessons)}</p></section>}
             <section className="case-section case-stack"><h2>{text.technologies}</h2><ul>{project.tech.map((item) => <li key={item} className="tag"><TechnologyLabel name={item} /></li>)}</ul></section>
-            <aside className="case-source" aria-label={project.github ? text.public : text.private}><h2>{project.github ? text.public : text.private}</h2><p>{project.github ? text.publicDetail : text.privateDetail}</p>{project.github && <a className="text-link" href={project.github} target="_blank" rel="noopener noreferrer">{text.source}<ArrowUpRight size={17} aria-hidden /></a>}</aside>
+            <aside className="case-source" aria-label={project.github ? text.public : text.private}><h2>{project.github ? text.public : text.private}</h2><p>{project.github ? text.publicDetail : text.privateDetail}</p>{project.github && <a className="text-link" href={project.github} target="_blank" rel="noopener noreferrer"><CodeXml size={18} aria-hidden />{text.source}</a>}</aside>
           </article>
         </div>
-        <section className="case-related" aria-labelledby="related-heading"><div className="section-topline"><span className="eyebrow">{text.related}</span><Link href="/#projects" className="text-link">{text.back}<ArrowRight size={16} aria-hidden /></Link></div><h2 id="related-heading">{text.related}<span aria-hidden="true">.</span></h2><div className="case-related-grid">{otherProjects.map((item) => <Link key={item.id} href={`/projects/${item.slug}/`} className="case-related-link"><span className="eyebrow">{t(locale, item.status)}</span><h3>{item.title}<ArrowUpRight size={22} aria-hidden /></h3><p>{t(locale, item.summary)}</p><span className="text-link">{text.read}<ArrowRight size={16} aria-hidden /></span></Link>)}</div></section>
+        <section className="case-related" aria-labelledby="related-heading"><div className="section-topline"><span className="eyebrow">{text.related}</span><Link href="/#projects" className="text-link"><FolderOpen size={18} aria-hidden />{text.back}</Link></div><h2 id="related-heading">{text.related}<span aria-hidden="true">.</span></h2><div className="case-related-grid">{otherProjects.map((item) => <Link key={item.id} href={`/projects/${item.slug}/`} className="case-related-link"><span className="eyebrow">{t(locale, item.status)}</span><h3>{item.title}<ProjectIcon slug={item.slug} size={22} /></h3><p>{t(locale, item.summary)}</p><span className="text-link"><BookOpen size={17} aria-hidden />{text.read}</span></Link>)}</div></section>
       </main>
-      <footer className="case-footer"><div className="container"><p>{text.contact}</p><a href={portfolioData.profile.linkedin} className="text-link" target="_blank" rel="noopener noreferrer">{text.connect}<ArrowUpRight size={18} aria-hidden /></a><Link href="/credits/" className="text-link">{locale === "fr" ? "Crédits des marques" : "Brand credits"}</Link><small>© {new Date().getFullYear()} Yahya Farehan · {text.rights}</small></div></footer>
+      <footer className="case-footer"><div className="container"><p>{text.contact}</p><a href={portfolioData.profile.linkedin} className="text-link" target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden />{text.connect}</a><Link href="/credits/" className="text-link">{locale === "fr" ? "Crédits des marques" : "Brand credits"}</Link><small>© {new Date().getFullYear()} Yahya Farehan · {text.rights}</small></div></footer>
     </div>
   );
 }

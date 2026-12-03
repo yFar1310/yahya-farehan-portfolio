@@ -4,7 +4,7 @@ Use the commands in [README](../README.md). Every test uses semantic roles where
 
 Coverage includes identity, image loading, browser errors, native anchors/history/offsets, mobile disclosure/Escape/resize, French/English persistence and document language, themes, every case direct load/refresh/Back/return, public/private sources, real contact destinations, keyboard skip link, globe selection/text fallback and scroll behavior. The portrait is a static figure; project details are pages, so the former dialog suites no longer apply. No external contact messages are sent.
 
-Brand regression verifies actual light/dark file switches for ENSIIE, Évry, WebTales, Clerk and Cloudflare. It also checks the owner-confirmed IMSD toolkit and the bilingual attribution page.
+Brand regression verifies actual light/dark file switches for ENSIIE, Évry, WebTales, Clerk and Cloudflare. It also checks the owner-confirmed IMSD toolkit and the bilingual attribution page. A shared-identity regression verifies the visible « yf. » monogram on all five case studies and the credits page, at desktop and mobile widths, and follows its home link.
 
 Axe checks WCAG 2 A/AA, 2.1 AA and 2.2 AA rules on the homepage and a case study in both themes. Automated scans do not certify WCAG conformance. Manual visual review covers portrait crop, hierarchy, contrast, long translations and mobile reflow. Keyboard journeys test focus and native navigation; screen-reader testing and physical touch devices remain separate follow-ups.
 

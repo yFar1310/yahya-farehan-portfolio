@@ -416,3 +416,18 @@ test('IMSD tools and engineering brands remain visible when the theme changes', 
   await page.locator('#skills').scrollIntoViewIfNeeded();
   await noOverflow(page);
 });
+
+for (const width of [1440, 390]) {
+  test(`personal logo remains visible on secondary pages at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of [...projects.map(slug => `projects/${slug}/`), 'credits/']) {
+      await page.goto(`./${route}`);
+      const homeLink = page.getByRole('banner').getByRole('link', { name: /Yahya Farehan/ });
+      await expect(homeLink.getByText('yf.', { exact: true })).toBeVisible();
+      await expect(homeLink).toHaveAttribute('href', /\/$/);
+      await noOverflow(page);
+    }
+    await page.getByRole('banner').getByRole('link', { name: /Yahya Farehan/ }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/Yahya\s*Farehan/);
+  });
+}

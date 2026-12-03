@@ -3,8 +3,7 @@
 .case-skip:focus { top: 16px; }
 .case-header { border-bottom: 1px solid var(--border); }
 .case-header-inner { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.case-wordmark { font-weight: 650; font-size: 19px; letter-spacing: -.05em; }
-.case-wordmark span, .case-hero h1 > span, .case-related h2 > span { color: var(--primary); }
+.case-hero h1 > span, .case-related h2 > span { color: var(--primary); }
 .case-controls { display: flex; align-items: center; gap: 12px; }
 .case-back { margin-top: 40px; }
 .case-kicker { display: flex; align-items: center; gap: 24px; color: var(--muted-foreground); font-size: 13px; }
@@ -50,4 +49,4 @@
 .case-footer small { display: block; margin-top: 48px; color: var(--muted-foreground); font-size: 12px; }
 @media (max-width: 1000px) { .case-body { grid-template-columns: 190px minmax(0,1fr); gap: 40px; } }
 @media (max-width: 700px) { .case-illustration .project-visual { aspect-ratio: 1.5; min-height: 240px; } }
-@media (max-width: 700px) { .case-header-inner { min-height: 76px; gap: 10px; } .case-wordmark { font-size: 17px; } .case-controls { gap: 6px; } .case-back { margin-top: 28px; } .case-hero { padding-top: 42px; } .case-kicker { flex-wrap: wrap; gap: 12px; } .case-kicker > span + span { padding-left: 0; border-left: 0; } .case-hero h1 { margin: 25px 0; } .case-facts { grid-template-columns: 1fr; gap: 24px; margin-top: 36px; } .case-discover { display: none; } .case-body { display: block; margin: 56px 0; } .case-contents { display: none; } .case-section { margin-bottom: 36px; padding-bottom: 36px; } .case-source { padding: 24px; } .case-related-grid { grid-template-columns: 1fr; gap: 36px; } .case-related { padding-bottom: 64px; } .case-related > .section-topline { flex-wrap: wrap; gap: 20px; } }
+@media (max-width: 700px) { .case-header-inner { min-height: 76px; gap: 10px; } .case-controls { gap: 6px; } .case-back { margin-top: 28px; } .case-hero { padding-top: 42px; } .case-kicker { flex-wrap: wrap; gap: 12px; } .case-kicker > span + span { padding-left: 0; border-left: 0; } .case-hero h1 { margin: 25px 0; } .case-facts { grid-template-columns: 1fr; gap: 24px; margin-top: 36px; } .case-discover { display: none; } .case-body { display: block; margin: 56px 0; } .case-contents { display: none; } .case-section { margin-bottom: 36px; padding-bottom: 36px; } .case-source { padding: 24px; } .case-related-grid { grid-template-columns: 1fr; gap: 36px; } .case-related { padding-bottom: 64px; } .case-related > .section-topline { flex-wrap: wrap; gap: 20px; } }

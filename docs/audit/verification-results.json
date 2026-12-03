@@ -52,5 +52,52 @@
     1920
   ],
   "axe": "No violations detected in homepage, DAM case study and credits, light/dark. Not a WCAG certification.",
-  "git": "Verification records predate the authorized commit and push. Consult Git history and GitHub Actions for publication status."
+  "git": "Verification records predate the authorized commit and push. Consult Git history and GitHub Actions for publication status.",
+  "iconAndCardRevision": {
+    "date": "2026-12-03",
+    "lint": "passed",
+    "typecheck": "passed",
+    "githubPagesBuild": "passed",
+    "staticExport": {
+      "status": "passed",
+      "htmlFilesChecked": 8,
+      "exportedFilesChecked": 143,
+      "basePath": "/yahya-farehan-portfolio"
+    },
+    "iconsBrandsAndSharedIdentityBeforeNewCards": {
+      "passed": 38,
+      "skipped": 4,
+      "failed": 0
+    },
+    "finalCardNavigationReflowAndAccessibility": {
+      "passed": 17,
+      "skipped": 22,
+      "failed": 0
+    },
+    "finalVisualComparisonsWithoutUpdatingReferences": {
+      "passed": 17,
+      "failed": 0
+    },
+    "skips": "Repeated Chromium viewport matrices and axe scans are intentionally skipped in Firefox and WebKit; card navigation runs in all three engines.",
+    "manualCardReview": {
+      "widths": [
+        1440,
+        390,
+        320
+      ],
+      "horizontalOverflowPx": [
+        0,
+        0,
+        0
+      ],
+      "planningFooterClearancePx": [
+        24,
+        7,
+        5
+      ]
+    },
+    "sharedIdentity": "The yf. monogram appears on all five case studies and the credits page, at 1440px and 390px, and links home.",
+    "roleCorrection": "The current WebTales role in Parcours is Technical Project Manager in French and English.",
+    "publication": "Verified locally before the authorized main commit and push. Consult Git history and GitHub Actions for publication status."
+  }
 }

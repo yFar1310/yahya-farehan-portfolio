@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { CodeXml, MessageCircle, MessagesSquare } from "lucide-react";
 import type { Locale, PortfolioData } from "@/types/portfolio";
 import { t } from "@/types/portfolio";
 
@@ -9,5 +9,5 @@ const copy = {
 
 export function ContactSection({ locale, data }: { locale: Locale; data: PortfolioData }) {
   const text = copy[locale];
-  return <section id="contact" className="contact-section" aria-labelledby="contact-title"><div className="container"><div className="contact-topline"><span className="eyebrow">06 — {t(locale, data.labels.contactEyebrow)}</span><span className="eyebrow contact-invitation">{text.kicker}</span></div><div className="contact-grid"><h2 id="contact-title">{text.title}<br /><em>{text.italic}</em></h2><ArrowUpRight className="contact-big-arrow" size={90} strokeWidth={0.8} aria-hidden /></div><p className="contact-lead">{text.lead}</p><div className="contact-actions"><a href={data.profile.linkedin} className="button-primary" target="_blank" rel="noopener noreferrer">{text.cta}<ArrowUpRight size={18} aria-hidden /></a><a href={data.profile.github} className="text-link" target="_blank" rel="noopener noreferrer">{text.github}<ArrowUpRight size={17} aria-hidden /></a></div><p className="contact-location">{text.location}</p></div></section>;
+  return <section id="contact" className="contact-section" aria-labelledby="contact-title"><div className="container"><div className="contact-topline"><span className="eyebrow">06 — {t(locale, data.labels.contactEyebrow)}</span><span className="eyebrow contact-invitation">{text.kicker}</span></div><div className="contact-grid"><h2 id="contact-title">{text.title}<br /><em>{text.italic}</em></h2><MessagesSquare className="contact-illustration" size={76} strokeWidth={1} aria-hidden /></div><p className="contact-lead">{text.lead}</p><div className="contact-actions"><a href={data.profile.linkedin} className="button-primary" target="_blank" rel="noopener noreferrer"><MessageCircle size={19} aria-hidden />{text.cta}</a><a href={data.profile.github} className="text-link" target="_blank" rel="noopener noreferrer"><CodeXml size={20} aria-hidden />{text.github}</a></div><p className="contact-location">{text.location}</p></div></section>;
 }

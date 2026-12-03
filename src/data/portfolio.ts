@@ -151,8 +151,8 @@ export const portfolioData: PortfolioData = {
         "id": "webtales-product",
         "company": "WebTales",
         "role": {
-          "fr": "Technical Product Manager",
-          "en": "Technical Product Manager"
+          "fr": "Technical Project Manager",
+          "en": "Technical Project Manager"
         },
         "period": {
           "fr": "Aujourd’hui",
